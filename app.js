@@ -207,6 +207,110 @@ if (gamePage) {
   document.getElementById("game-next").addEventListener("click", newGameRound);
   newGameRound();
 
+  const memoryBoard = document.getElementById("memory-board");
+  const memoryMatches = document.getElementById("memory-matches");
+  const memoryMoves = document.getElementById("memory-moves");
+  const memoryFeedback = document.getElementById("memory-feedback");
+  let openMemoryCards = [];
+  let matchedMemoryPairs = new Set();
+  let memoryMoveCount = 0;
+  let memoryLocked = false;
+  let memoryTimer = null;
+  function renderMemoryGame() {
+    window.clearTimeout(memoryTimer);
+    openMemoryCards = [];
+    matchedMemoryPairs = new Set();
+    memoryMoveCount = 0;
+    memoryLocked = false;
+    memoryBoard.replaceChildren();
+    memoryMatches.textContent = `Pairs: 0 / ${colors.length}`;
+    memoryMoves.textContent = "Moves: 0";
+    memoryFeedback.textContent = "Tap two cards to find a color pair!";
+    const cards = colors.flatMap((color, colorIndex) => [
+      { color, colorIndex, kind: "color" },
+      { color, colorIndex, kind: "object" }
+    ]);
+    shuffle(cards).forEach((card) => {
+      const button = document.createElement("button");
+      button.className = "memory-card";
+      button.type = "button";
+      button.setAttribute("aria-label", "Hidden card");
+      button.setAttribute("aria-pressed", "false");
+      button.dataset.colorIndex = String(card.colorIndex);
+      button.dataset.kind = card.kind;
+      const back = document.createElement("span");
+      back.className = "memory-card-back";
+      back.setAttribute("aria-hidden", "true");
+      back.textContent = "🌈";
+      const front = document.createElement("span");
+      front.className = "memory-card-front";
+      front.hidden = true;
+      if (card.kind === "color") {
+        const swatch = document.createElement("span");
+        swatch.className = "memory-swatch";
+        swatch.style.setProperty("--memory-color", card.color.hex);
+        swatch.setAttribute("aria-hidden", "true");
+        const name = document.createElement("span");
+        name.className = "memory-label";
+        name.textContent = card.color.name;
+        front.append(swatch, name);
+      } else {
+        const emoji = document.createElement("span");
+        emoji.className = "memory-emoji";
+        emoji.setAttribute("aria-hidden", "true");
+        emoji.textContent = card.color.emoji;
+        const example = document.createElement("span");
+        example.className = "memory-label";
+        example.textContent = card.color.example;
+        front.append(emoji, example);
+      }
+      button.append(back, front);
+      button.addEventListener("click", () => {
+        if (memoryLocked || button.disabled || openMemoryCards.some((item) => item.button === button)) return;
+        button.classList.add("flipped");
+        button.setAttribute("aria-pressed", "true");
+        button.setAttribute("aria-label", card.kind === "color" ? `${card.color.name} color` : card.color.example);
+        back.hidden = true;
+        front.hidden = false;
+        openMemoryCards.push({ button, card });
+        if (openMemoryCards.length !== 2) return;
+        memoryMoveCount += 1;
+        memoryMoves.textContent = `Moves: ${memoryMoveCount}`;
+        const [first, second] = openMemoryCards;
+        if (first.card.colorIndex === second.card.colorIndex) {
+          matchedMemoryPairs.add(first.card.colorIndex);
+          openMemoryCards.forEach(({ button: matchedButton }) => {
+            matchedButton.classList.add("matched");
+            matchedButton.disabled = true;
+          });
+          memoryMatches.textContent = `Pairs: ${matchedMemoryPairs.size} / ${colors.length}`;
+          memoryFeedback.textContent = matchedMemoryPairs.size === colors.length
+            ? "Amazing! You found every color pair! 🎉"
+            : `Match! ${first.card.color.name} — ${first.card.color.example}!`;
+          say(`${first.card.color.name}. ${first.card.color.example}.`);
+          openMemoryCards = [];
+        } else {
+          memoryLocked = true;
+          memoryFeedback.textContent = "Not a pair yet. Keep remembering where they are!";
+          memoryTimer = window.setTimeout(() => {
+            openMemoryCards.forEach(({ button: mismatchedButton }) => {
+              mismatchedButton.classList.remove("flipped");
+              mismatchedButton.setAttribute("aria-pressed", "false");
+              mismatchedButton.setAttribute("aria-label", "Hidden card");
+              mismatchedButton.querySelector(".memory-card-back").hidden = false;
+              mismatchedButton.querySelector(".memory-card-front").hidden = true;
+            });
+            openMemoryCards = [];
+            memoryLocked = false;
+          }, 900);
+        }
+      });
+      memoryBoard.appendChild(button);
+    });
+  }
+  document.getElementById("memory-reset").addEventListener("click", renderMemoryGame);
+  renderMemoryGame();
+
   const questions = [
     {
       text: "What color is a banana?",
