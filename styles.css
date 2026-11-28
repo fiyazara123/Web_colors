@@ -17,7 +17,7 @@ body {
   margin: 0;
   color: var(--ink);
   background:
-    radial-gradient(ellipse at 2% 12%, rgba(255, 183, 89, .22), transparent 25rem),
+    radial-gradient(ellipse at 2% 12%, rgba(24, 22, 19, 0.22), transparent 25rem),
     radial-gradient(ellipse at 98% 43%, rgba(185, 157, 255, .22), transparent 28rem),
     #fff9ec;
 }
@@ -30,12 +30,26 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ffbd52; outline-offs
 .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-size: 17px; font-weight: 900; text-decoration: none; }
 .brand-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 13px; background: #fff; box-shadow: 0 5px 16px #f4d8b8; font-size: 21px; }
 .back-link { display: inline-flex; min-height: 44px; align-items: center; gap: 7px; padding: 0 13px; border: 1px solid #dfd4ff; border-radius: 13px; background: #fff; color: #6841ca; font-size: 13px; font-weight: 900; text-decoration: none; }
-.welcome { display: grid; justify-items: center; margin: 8px auto 20px; padding: 26px 18px 22px; border: 1px solid #c8e5fb; border-radius: 27px; background: linear-gradient(145deg, #e4f3ff, #eaf8ff 65%, #e1f3ff); text-align: center; box-shadow: 0 14px 36px #448cc21c; }
-.welcome-title { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 0; }
+.welcome { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 22px; min-height: 330px; margin: 8px auto 20px; padding: 28px clamp(20px, 4vw, 42px); overflow: hidden; border: 1px solid #c8e5fb; border-radius: 30px; background: linear-gradient(120deg, #e4f3ff, #eaf8ff 58%, #e1f3ff); box-shadow: 0 14px 36px #448cc21c; }
+.welcome-copy { position: relative; z-index: 1; }
+.welcome-copy > .eyebrow { color: #4381a8; }
+.welcome-title { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; }
 .welcome-title .rainbow { font-size: clamp(32px, 7vw, 55px); }
-.welcome-title .pill { padding: 8px 26px 10px; border-radius: 20px; background: #fff; box-shadow: 0 5px 16px #6088a51c; font-size: clamp(34px, 7vw, 52px); line-height: 1; letter-spacing: -.04em; }
-.welcome h2 { margin: 10px 0 0; color: #315f85; font-size: clamp(21px, 4vw, 29px); }
-.welcome p { margin: 10px 0 14px; color: #52718d; font-size: 15px; line-height: 1.6; }
+.welcome-title .pill { padding: 8px 18px 10px; border-radius: 20px; background: #fff; box-shadow: 0 5px 16px #6088a51c; font-size: clamp(30px, 5vw, 48px); line-height: 1; letter-spacing: -.05em; }
+.welcome h2 { margin: 13px 0 0; color: #315f85; font-size: clamp(21px, 3vw, 29px); letter-spacing: -.03em; }
+.welcome p { max-width: 430px; margin: 9px 0 15px; color: #52718d; font-size: 15px; line-height: 1.6; }
+.welcome-highlights { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.welcome-highlights span { padding: 7px 10px; border: 1px solid #d5eafa; border-radius: 99px; background: #ffffffb8; color: #426d89; font-size: 11px; font-weight: 900; }
+.welcome-art { position: relative; display: grid; min-height: 250px; place-items: center; overflow: hidden; border: 1px solid #ffffffad; border-radius: 25px; background: radial-gradient(circle at 50% 45%, #fff 0 20%, #f5fbff 62%, #d7edff 100%); }
+.art-sun { position: absolute; top: 20px; right: 25px; width: 58px; height: 58px; border-radius: 50%; background: #ffcf52; box-shadow: 0 0 0 10px #ffcf5226; }
+.art-rainbow { z-index: 1; margin-top: -22px; font-size: clamp(92px, 15vw, 142px); filter: drop-shadow(0 10px 8px #315f8520); animation: bounce 2.8s ease-in-out infinite; }
+.art-cloud { position: absolute; top: 22px; left: 18px; font-size: 38px; }
+.art-orb { position: absolute; display: grid; width: 52px; height: 52px; place-items: center; border: 4px solid #fff; border-radius: 50%; box-shadow: 0 5px 14px #26324a20; font-size: 25px; }
+.orb-red { top: 35%; left: 8%; background: #ffe4e5; }
+.orb-yellow { top: 15%; left: 39%; background: #fff2c6; }
+.orb-blue { right: 8%; bottom: 30%; background: #dcedff; }
+.orb-green { bottom: 12%; left: 25%; background: #e2f5df; }
+.art-caption { position: absolute; right: 12px; bottom: 12px; padding: 7px 11px; border: 1px solid #e1edf6; border-radius: 99px; background: #fff; color: #52718d; font-size: 11px; font-weight: 900; }
 .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 8px; padding: 0 18px; border: 0; border-radius: 14px; background: linear-gradient(110deg, #7045e8, #a34ce0); color: #fff; font-size: 14px; font-weight: 900; text-decoration: none; cursor: pointer; box-shadow: 0 7px 17px #7657d533; transition: transform .18s, box-shadow .18s; }
 .button:hover { transform: translateY(-2px); box-shadow: 0 10px 20px #7657d544; }
 .button.secondary { border: 1px solid #dfd4ff; background: #fff; color: #6841ca; box-shadow: none; }
@@ -154,10 +168,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ffbd52; outline-offs
 .quiz-prompt-picture { font-size: clamp(58px, 12vw, 82px); line-height: 1; }
 .quiz-speak { display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid #dfd4ff; border-radius: 50%; background: #fff; font-size: 23px; cursor: pointer; }
 .quiz-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.quiz-option { display: grid; min-width: 0; min-height: 100px; place-items: center; padding: 10px; border: 2px solid #e5dcfa; border-radius: 16px; background: linear-gradient(100deg, #faf7ff, #fff); cursor: pointer; transition: transform .16s, border-color .16s, background .16s; }
+.quiz-option { display: grid; min-width: 0; min-height: 100px; place-items: center; gap: 7px; padding: 10px; border: 2px solid #e5dcfa; border-radius: 16px; background: linear-gradient(100deg, #faf7ff, #fff); cursor: pointer; transition: transform .16s, border-color .16s, background .16s; }
 .quiz-option:hover:not(:disabled) { transform: translateY(-2px); border-color: #bca9f5; }
 .quiz-option-picture { font-size: 46px; line-height: 1; }
 .quiz-color-picture { width: 52px; height: 52px; border: 4px solid #fff; border-radius: 50%; background: var(--quiz-color); box-shadow: 0 3px 12px #26324a26; }
+.quiz-option-label { color: var(--ink); font-size: 13px; font-weight: 900; }
 .quiz-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 17px; }
 .quiz-feedback { min-height: 22px; color: var(--muted); font-size: 13px; font-weight: 800; }
 .quiz-result { padding: 18px 8px 8px; text-align: center; }
@@ -174,6 +189,12 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ffbd52; outline-offs
 @media (max-width: 760px) {
   .container { width: min(100% - 24px, 560px); }
   .site-header { min-height: 60px; }
+  .welcome { grid-template-columns: 1fr; gap: 18px; min-height: 0; }
+  .welcome-copy { text-align: center; }
+  .welcome-title, .welcome-highlights { justify-content: center; }
+  .welcome p { margin-inline: auto; }
+  .welcome-art { min-height: 210px; }
+  .art-rainbow { font-size: 110px; }
   .module-grid { gap: 11px; }
   .module-card { min-height: 150px; padding: 13px 9px; }
   .module-card .description { font-size: 12px; }
@@ -191,7 +212,10 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ffbd52; outline-offs
   .container { width: calc(100% - 24px); }
   .welcome { margin-top: 4px; padding: 22px 12px 19px; border-radius: 23px; }
   .welcome-title { gap: 5px; }
-  .welcome-title .pill { padding: 8px 19px 9px; border-radius: 17px; }
+  .welcome-title .pill { padding: 8px 12px 9px; border-radius: 17px; font-size: clamp(25px, 8.5vw, 36px); }
+  .welcome-art { min-height: 180px; }
+  .art-rainbow { font-size: 90px; }
+  .art-orb { width: 43px; height: 43px; font-size: 20px; }
   .module-grid { gap: 9px; margin-bottom: 24px; }
   .module-card { min-height: 145px; border-radius: 17px; }
   .module-icon { min-height: 38px; font-size: 30px; }
