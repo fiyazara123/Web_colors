@@ -135,6 +135,19 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ffbd52; outline-offs
 .choice-name { font-size: 12px; font-weight: 900; }
 .game-choice.correct, .quiz-option.correct { border-color: #2ca75b; background: #d9f8df; }
 .game-choice.incorrect, .quiz-option.incorrect { border-color: #ee6d65; background: #ffe0db; }
+.memory-top { display: flex; justify-content: space-between; gap: 10px; }
+.memory-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.memory-card { display: grid; min-width: 0; min-height: 112px; place-items: center; padding: 8px; border: 2px solid #dfd4ff; border-radius: 16px; background: linear-gradient(145deg, #f1eaff, #fff); cursor: pointer; transition: transform .16s, border-color .16s, background .16s; }
+.memory-card:hover:not(:disabled) { transform: translateY(-2px); border-color: #9777e9; }
+.memory-card-back { font-size: 34px; }
+.memory-card-front { display: grid; justify-items: center; gap: 6px; }
+.memory-card [hidden] { display: none; }
+.memory-emoji { font-size: 35px; line-height: 1; }
+.memory-swatch { width: 34px; height: 34px; border: 3px solid #fff; border-radius: 50%; background: var(--memory-color); box-shadow: 0 2px 8px #26324a26; }
+.memory-label { max-width: 100%; color: var(--ink); font-size: 12px; font-weight: 900; text-align: center; overflow-wrap: anywhere; }
+.memory-card.flipped { border-color: #a894ed; background: #fff; }
+.memory-card.matched { border-color: #8dd19e; background: #e7f8e9; cursor: default; }
+.memory-card:disabled { opacity: 1; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 .quiz-question { margin: 22px 0 16px; font-size: 18px; font-weight: 900; line-height: 1.45; }
 .quiz-picture-prompt { display: flex; min-height: 132px; align-items: center; justify-content: center; gap: 16px; margin: 16px 0; border-radius: 18px; background: linear-gradient(130deg, #fff2d6, #f3edff); }
@@ -170,6 +183,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ffbd52; outline-offs
   .lesson-visual { min-height: 190px; }
   .game-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .game-choice { min-height: 100px; }
+  .memory-board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .memory-card { min-height: 100px; }
   .game-next, .quiz-bottom { flex-wrap: wrap; }
 }
 @media (max-width: 520px) {
@@ -195,6 +210,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ffbd52; outline-offs
   .match-item.color-word::before { width: 15px; height: 15px; }
   .game-next { display: flex; flex-wrap: wrap; gap: 8px; }
   .game-next .button { flex: 1 1 145px; }
+  .memory-card { min-height: 88px; padding: 6px 4px; }
+  .memory-card-back { font-size: 29px; }
+  .memory-emoji { font-size: 30px; }
+  .memory-swatch { width: 29px; height: 29px; }
+  .memory-label { font-size: 10px; }
   .quiz-options { gap: 8px; }
   .quiz-option { min-height: 84px; padding: 8px; }
   .quiz-option-picture { font-size: 40px; }
