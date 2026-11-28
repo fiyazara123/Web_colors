@@ -36,6 +36,24 @@
       </div>
     </section>
 
+    <section class="section" id="memory-game" aria-labelledby="memory-title">
+      <div class="section-heading">
+        <div><div class="eyebrow">🃏 Flip and find</div><h2 id="memory-title">Rainbow Memory Match</h2></div>
+        <p>Find the color and its matching picture. Remember where each card is hiding!</p>
+      </div>
+      <div class="game-panel memory-panel" id="memory-panel">
+        <div class="memory-top">
+          <span class="score-pill" id="memory-matches">Pairs: 0 / 6</span>
+          <span class="progress-pill" id="memory-moves">Moves: 0</span>
+        </div>
+        <div class="memory-board" id="memory-board" aria-label="Color memory cards"></div>
+        <p class="status center" id="memory-feedback" aria-live="polite">Tap two cards to find a color pair!</p>
+        <div class="action-row center">
+          <button class="button secondary" id="memory-reset" type="button">Start again ↻</button>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="quiz" aria-labelledby="quiz-title">
       <div class="section-heading">
         <div><div class="eyebrow">🧠 Show what you know</div><h2 id="quiz-title">Color quiz</h2></div>
