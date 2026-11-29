@@ -1,72 +1,116 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff7df">
-  <meta name="description" content="Play a color guessing game and take a short color quiz.">
+  <meta name="description" content="Mainkan permainan warna, mewarnai, dan kuis Bahasa Inggris.">
   <title>Play &amp; Quiz — Color Garden</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js?v=quiz-ids-1" defer></script>
+  <script src="app.js?v=garden-games-1" defer></script>
 </head>
 <body>
   <header class="container site-header">
     <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">🌈</span> Color Garden</a>
-    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Home</a>
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Beranda</a>
+    <span class="header-stars" data-total-stars>⭐ 0</span>
   </header>
   <main class="container page-main" id="play-page">
     <section aria-labelledby="play-title">
       <div class="page-heading">
-        <div class="eyebrow">🎮 Let's play</div>
+        <div class="eyebrow">🎮 Ayo bermain</div>
         <h1 id="play-title">Find the color!</h1>
-        <p>Read the color. Pick the matching picture. You can do it!</p>
+        <p>Baca nama warnanya, lalu pilih gambar yang cocok.</p>
       </div>
-      <div class="game-panel">
-        <div class="game-top"><h2>Color explorer</h2><span class="score-pill" id="game-score">⭐ Stars: 0</span></div>
+        <aside class="mascot-card play-mascot" aria-label="Pesan dari kelinci">
+          <span class="mascot-icon" aria-hidden="true">🐰</span>
+          <p class="mascot-message">Pilih gambar yang cocok. Kamu pasti bisa!</p>
+        </aside>
+      <div class="game-panel" id="play-game">
+        <div class="game-top"><h2>Guess the Color</h2><span class="score-pill" id="game-score">⭐ 0</span></div>
         <div class="game-prompt">
-          <p>Can you find something</p>
-          <div class="target-color"><span class="target-dot" id="target-dot"></span><span id="target-name">RED</span>?</div>
+          <p>Cari benda yang berwarna</p>
+          <div class="target-color"><span class="target-dot" id="target-dot"></span><span id="target-name">RED</span><span class="target-translation" id="target-id-name">MERAH</span></div>
         </div>
-        <div class="game-choices" id="game-choices" aria-label="Choose a picture"></div>
-        <p class="status center" id="game-feedback" aria-live="polite">Tap the picture with the right color!</p>
+        <div class="game-choices" id="game-choices" aria-label="Pilih gambar"></div>
+        <p class="status center" id="game-feedback" aria-live="polite">Pilih gambar yang sesuai dengan warnanya!</p>
         <div class="action-row center">
-          <button class="button secondary" id="game-next" type="button">New color →</button>
-          <a class="button secondary" href="#quiz">Try the color quiz ↓</a>
+          <button class="button secondary" id="game-next" type="button">Warna baru →</button>
+          <a class="button secondary" href="#quiz">Coba kuis warna ↓</a>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="coloring" aria-labelledby="coloring-title">
+      <div class="section-heading">
+        <div><div class="eyebrow">🖍️ Pilih warna dan berkarya</div><h2 id="coloring-title">Let's Color!</h2></div>
+        <p>Pilih warna, lalu tekan bagian gambar yang ingin diwarnai.</p>
+      </div>
+      <div class="coloring-panel">
+        <div class="color-palette" id="color-palette" role="group" aria-label="Pilih warna untuk mewarnai"></div>
+        <div class="coloring-canvas">
+          <svg class="coloring-art" viewBox="0 0 360 260" role="img" aria-labelledby="flower-art-title flower-art-description">
+            <title id="flower-art-title">Taman bunga</title>
+            <desc id="flower-art-description">Tekan kelopak, tengah bunga, daun, pot, dan matahari untuk mewarnainya.</desc>
+            <circle class="colorable" data-colorable="sun" cx="300" cy="48" r="28" fill="#ffffff" role="button" tabindex="0" aria-label="Warnai matahari"></circle>
+            <path class="colorable" data-colorable="petals" d="M126 92c-24-30 6-48 18-21 7-30 36-16 20 9 31-13 42 17 10 23 23 25-2 43-21 18-17 28-45 8-21-17-31 6-40-22-9-24-30-10-19-40 3-23z" fill="#ffffff" role="button" tabindex="0" aria-label="Warnai kelopak bunga"></path>
+            <circle class="colorable" data-colorable="center" cx="149" cy="108" r="20" fill="#ffffff" role="button" tabindex="0" aria-label="Warnai tengah bunga"></circle>
+            <path class="colorable" data-colorable="stem" d="M145 126h10v78h-10z" fill="#ffffff" role="button" tabindex="0" aria-label="Warnai batang bunga"></path>
+            <path class="colorable" data-colorable="leaf-left" d="M149 168c-45-39-55 13 0 17z" fill="#ffffff" role="button" tabindex="0" aria-label="Warnai daun kiri"></path>
+            <path class="colorable" data-colorable="leaf-right" d="M152 183c43-43 58 8 0 20z" fill="#ffffff" role="button" tabindex="0" aria-label="Warnai daun kanan"></path>
+            <path class="colorable" data-colorable="pot" d="M92 205h116l-14 40h-88z" fill="#ffffff" role="button" tabindex="0" aria-label="Warnai pot bunga"></path>
+            <path class="colorable" data-colorable="ground" d="M32 247h296v8H32z" fill="#ffffff" role="button" tabindex="0" aria-label="Warnai tanah"></path>
+            <path d="M126 66l-8-12m52 8 8-14m-66 42-15-2m66 5 15-3" fill="none" stroke="#26324a" stroke-linecap="round" stroke-width="4"></path>
+          </svg>
+          <p class="coloring-feedback" id="coloring-feedback" aria-live="polite">Pilih warna lalu warnai semua bagian gambar!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="color-hunt" aria-labelledby="hunt-title">
+      <div class="section-heading">
+        <div><div class="eyebrow">🔎 Lihat baik-baik</div><h2 id="hunt-title">Color Hunt</h2></div>
+        <p>Cari benda yang sesuai dengan warna. Ayo kumpulkan semuanya!</p>
+      </div>
+      <div class="game-panel hunt-panel">
+        <div class="game-top"><h2 id="hunt-question">Find something red!</h2><span class="progress-pill" id="hunt-progress">Ditemukan: 0 / 8</span></div>
+        <div class="hunt-choices" id="hunt-choices" aria-label="Pilih benda yang cocok"></div>
+        <p class="status center" id="hunt-feedback" aria-live="polite">Pilih satu gambar!</p>
+        <div class="action-row center"><button class="button secondary" id="hunt-next" type="button">Warna berikutnya →</button></div>
       </div>
     </section>
 
     <section class="section" id="memory-game" aria-labelledby="memory-title">
       <div class="section-heading">
-        <div><div class="eyebrow">🃏 Flip and find</div><h2 id="memory-title">Rainbow Memory Match</h2></div>
-        <p>Find the color and its matching picture. Remember where each card is hiding!</p>
+        <div><div class="eyebrow">🃏 Buka dan cari pasangan</div><h2 id="memory-title">Rainbow Memory Match</h2></div>
+        <p>Ingat posisi kartu, lalu pasangkan warna dengan gambarnya!</p>
       </div>
       <div class="game-panel memory-panel" id="memory-panel">
         <div class="memory-top">
-          <span class="score-pill" id="memory-matches">Pairs: 0 / 6</span>
-          <span class="progress-pill" id="memory-moves">Moves: 0</span>
+          <span class="score-pill" id="memory-matches">Pasangan: 0 / 8</span>
+          <span class="progress-pill" id="memory-moves">Langkah: 0</span>
         </div>
-        <div class="memory-board" id="memory-board" aria-label="Color memory cards"></div>
-        <p class="status center" id="memory-feedback" aria-live="polite">Tap two cards to find a color pair!</p>
+        <div class="memory-board" id="memory-board" aria-label="Kartu memori warna"></div>
+        <p class="status center" id="memory-feedback" aria-live="polite">Tekan dua kartu untuk mencari pasangan warna!</p>
         <div class="action-row center">
-          <button class="button secondary" id="memory-reset" type="button">Start again ↻</button>
+          <button class="button secondary" id="memory-reset" type="button">Mulai lagi ↻</button>
         </div>
       </div>
     </section>
 
     <section class="section" id="quiz" aria-labelledby="quiz-title">
       <div class="section-heading">
-        <div><div class="eyebrow">🧠 Show what you know</div><h2 id="quiz-title">Color quiz</h2></div>
-        <p>Five little questions to see what you remember. Good luck!</p>
+        <div><div class="eyebrow">🧠 Tunjukkan yang kamu tahu</div><h2 id="quiz-title">Color quiz</h2></div>
+        <p>Jawab 8 pertanyaan warna. Semangat!</p>
       </div>
       <div class="quiz-panel" id="quiz-panel">
-        <div class="quiz-top"><h2>Ready, color star?</h2><span class="progress-pill">Question 1 of 5</span></div>
+        <div class="quiz-top"><h2>Siap, bintang warna?</h2><span class="progress-pill">Soal 1 / 8</span></div>
         <p class="quiz-question"></p>
         <div class="quiz-options"></div>
-        <div class="quiz-bottom"><span class="quiz-feedback" aria-live="polite"></span><button class="button quiz-next" type="button" disabled>Next question →</button></div>
+        <div class="quiz-bottom"><span class="quiz-feedback" aria-live="polite"></span><button class="button quiz-next" type="button" disabled>Soal berikutnya →</button></div>
       </div>
     </section>
   </main>
-  <footer class="container page-footer">Nice playing! <a href="matching.html">Try Color Matching next →</a></footer>
+  <footer class="container page-footer">Kamu hebat! <a href="achievement.html">Lihat pencapaianmu →</a></footer>
 </body>
 </html>
