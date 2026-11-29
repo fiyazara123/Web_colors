@@ -1,25 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff7df">
-  <meta name="description" content="Choose a fun activity and learn colors in English.">
+  <meta name="description" content="Belajar delapan nama warna bahasa Inggris dengan permainan seru di Color Garden.">
   <title>Color Garden — Learn Colors</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="app.js?v=8-colors" defer></script>
 </head>
 <body>
   <main class="container">
     <section class="welcome" aria-labelledby="welcome-title">
       <div class="welcome-copy">
-        <div class="eyebrow">A happy place to learn</div>
+        <div class="eyebrow">Belajar warna sambil bermain</div>
         <h1 class="welcome-title" id="welcome-title"><span class="rainbow" aria-hidden="true">🌈</span><span class="pill">Color Garden</span></h1>
-        <h2>Let's learn, play, and explore!</h2>
-        <p>Meet bright colors, discover their names, and have fun as you learn.</p>
-        <a class="button" href="#activities">Start exploring <span aria-hidden="true">→</span></a>
-        <div class="welcome-highlights" aria-label="What's inside">
-          <span>🎨 6 bright colors</span>
-          <span>✨ 4 fun activities</span>
+        <h2>Let's learn colors together!</h2>
+        <p>Ayo kenali 8 warna dalam Bahasa Inggris!</p>
+        <a class="button" href="#activities">Mulai belajar <span aria-hidden="true">→</span></a>
+        <div class="welcome-highlights" aria-label="Isi Color Garden">
+          <span>🎨 8 warna dasar</span>
+          <span>✨ 8 aktivitas seru</span>
         </div>
       </div>
       <div class="welcome-art" aria-hidden="true">
@@ -27,36 +28,72 @@
         <span class="art-rainbow">🌈</span>
         <span class="art-cloud">☁️</span>
         <span class="art-orb orb-red">🍎</span>
-        <span class="art-orb orb-yellow">🌞</span>
-        <span class="art-orb orb-blue">🐟</span>
-        <span class="art-orb orb-green">🐸</span>
-        <span class="art-caption">Grow your color skills!</span>
+        <span class="art-orb orb-yellow">🍌</span>
+        <span class="art-orb orb-blue">🌤️</span>
+        <span class="art-orb orb-green">🍃</span>
+        <span class="art-mascot">🐰</span>
+        <span class="art-caption">Taman warnamu!</span>
       </div>
     </section>
 
-    <section class="module-grid" id="activities" aria-label="Choose a learning activity">
+    <section class="mascot-card" aria-label="Pesan dari maskot">
+      <span class="mascot-icon" aria-hidden="true">🐰</span>
+      <p class="mascot-message">Hai, teman kecil! Satu warna demi satu warna, kamu pasti bisa! 🌟</p>
+      <span class="score-pill" data-total-stars>⭐ 0</span>
+    </section>
+
+    <section class="garden-card" id="home-progress" aria-labelledby="garden-title">
+      <div class="garden-copy">
+        <div class="eyebrow">Taman belajarmu</div>
+        <h2 id="garden-title">Setiap warna membuat taman tumbuh!</h2>
+        <p id="garden-progress">0 / 8 warna dipelajari · ⭐ 0</p>
+      </div>
+      <div class="garden-flowers" id="garden-flowers" aria-label="Bunga taman bertambah saat belajar"></div>
+    </section>
+
+    <section class="module-grid" id="activities" aria-label="Pilih aktivitas belajar">
       <a class="module-card watch" href="lesson.html">
         <span class="module-icon" aria-hidden="true">🎬</span>
-        <strong>1. Let's Watch!</strong>
-        <span class="description">Video animasi belajar warna</span>
+        <strong>Let's Watch!</strong>
+        <span class="description">Lihat dan dengar nama warna</span>
       </a>
       <a class="module-card learn" href="learn.html">
         <span class="module-icon" aria-hidden="true">🎨</span>
-        <strong>2. Let's Learn!</strong>
-        <span class="description">Mengenal nama-nama warna</span>
+        <strong>Let's Learn!</strong>
+        <span class="description">Kenali 8 warna dan artinya</span>
       </a>
-      <a class="module-card play" href="play.html">
+      <a class="module-card play" href="play.html#play-game">
         <span class="module-icon" aria-hidden="true">🎮</span>
-        <strong>3. Let's Play!</strong>
-        <span class="description">Game tebak warna</span>
+        <strong>Guess the Color</strong>
+        <span class="description">Pilih gambar yang cocok</span>
+      </a>
+      <a class="module-card color" href="play.html#coloring">
+        <span class="module-icon" aria-hidden="true">🖍️</span>
+        <strong>Let's Color!</strong>
+        <span class="description">Warnai taman bunga</span>
+      </a>
+      <a class="module-card hunt" href="play.html#color-hunt">
+        <span class="module-icon" aria-hidden="true">🔎</span>
+        <strong>Color Hunt</strong>
+        <span class="description">Cari benda sesuai warna</span>
       </a>
       <a class="module-card match" href="matching.html">
         <span class="module-icon" aria-hidden="true">🧩</span>
-        <strong>4. Color Matching</strong>
-        <span class="description">Mencocokkan warna</span>
+        <strong>Color Match</strong>
+        <span class="description">Pasangkan kata dan gambar</span>
+      </a>
+      <a class="module-card memory" href="play.html#memory-game">
+        <span class="module-icon" aria-hidden="true">🃏</span>
+        <strong>Memory Match</strong>
+        <span class="description">Ingat dan cari pasangan</span>
+      </a>
+      <a class="module-card achievement" href="achievement.html">
+        <span class="module-icon" aria-hidden="true">🏆</span>
+        <strong>My Achievement</strong>
+        <span class="description">Lihat bintang dan sertifikat</span>
       </a>
     </section>
   </main>
-  <footer class="container page-footer">Color Garden · Learn, play, and say it! 🌼</footer>
+  <footer class="container page-footer">Belajar, bermain, dan tumbuh bersama Color Garden! 🌼</footer>
 </body>
 </html>
